@@ -8,7 +8,7 @@ BitcoinDatabaseGenerator is a Windows command line tool that can be used to tran
 
 [[Usage|Usage]]
 
-[[Performance Tips|Performance Tips]]
+[[Performance|Performance]]
 
 [[Database schema|Database schema]]
 
