@@ -46,9 +46,9 @@ Here is a typical log corresponding to the first run:
          Transaction Outputs:    190,202,758
 
 
-**The first run**
+**A subsequent run**
 
-Here is a typical log corresponding to the subsequent run:
+Here is a typical log corresponding to a subsequent run:
 
     BitcoinDatabaseGenerator 1.0 [DEBUG]
     Active threads: 8
