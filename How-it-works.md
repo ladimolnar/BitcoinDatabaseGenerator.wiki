@@ -5,8 +5,7 @@ Will show a help page that has most of the information you need to get you start
 Here are a few more details about what the tool does during processing. There are two important scenarios:
 
 **The first run**  
-The tool is run for the first time in the absence of the database specified in the command line parameters. 
-The following steps are performed:
+The tool is run for the first time. The application detects that the database specified in the command line parameters does not exist. The following steps are performed:  
 * The Database is created and its schema is setup. 
 * Database indexes are disabled to speed up the data transfer.
 * Data is transferred from all the blockchain files to the database. 
