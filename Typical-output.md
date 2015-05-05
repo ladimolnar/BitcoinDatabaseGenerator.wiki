@@ -1,7 +1,7 @@
 
 **The first run**
 
-Here is a typical log corresponding to the first run:
+Here is a typical output corresponding to the first run:
 
     BitcoinDatabaseGenerator 1.0 [DEBUG]
     Active threads: 8
@@ -48,7 +48,7 @@ Here is a typical log corresponding to the first run:
 
 **A subsequent run**
 
-Here is a typical log corresponding to a subsequent run:
+Here is a typical output corresponding to a subsequent run:
 
     BitcoinDatabaseGenerator 1.0 [DEBUG]
     Active threads: 8
