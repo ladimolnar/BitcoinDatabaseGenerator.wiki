@@ -28,20 +28,20 @@ Here is a typical output corresponding to the first run:
               Transaction Inputs:    171,808,638
              Transaction Outputs:    190,482,445
 
-             Pre processing time:      0.495 seconds
+               Pre transfer time:      0.495 seconds
         Blockchain transfer time:   1849.150 seconds
-            Post processing time:   3295.465 seconds
-           Total processing time:   5145.110 seconds
+              Post transfer time:   3295.465 seconds
+                      Total time:   5145.110 seconds
 
         On average a blockchain file was transferred in 6.978 seconds.
 
     Database information:
 
-                 Block Files:            265
-                      Blocks:        355,007
-                Transactions:     67,678,892
-          Transaction Inputs:    171,805,284
-         Transaction Outputs:    190,478,394
+                     Block Files:            265
+                          Blocks:        355,007
+                    Transactions:     67,678,892
+              Transaction Inputs:    171,805,284
+             Transaction Outputs:    190,478,394
 
 
 **A subsequent run**
@@ -68,10 +68,10 @@ Here is a typical output corresponding to a subsequent run:
               Transaction Inputs:        436,918
              Transaction Outputs:        511,888
 
-             Pre processing time:     11.613 seconds
+               Pre transfer time:     11.613 seconds
         Blockchain transfer time:      6.614 seconds
-            Post processing time:     98.842 seconds
-           Total processing time:    117.070 seconds
+              Post transfer time:     98.842 seconds
+                      Total time:    117.070 seconds
 
         On average a blockchain file was transferred in 6.614 seconds.
 
