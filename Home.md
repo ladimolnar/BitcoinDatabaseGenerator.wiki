@@ -1,4 +1,4 @@
-**BitcoinDatabaseGenerator** is a high performance data transfer tool that can be used to transfer data from Bitcoin Core blockchain files to a SQL Server database. 
+**BitcoinDatabaseGenerator** is a high performance data transfer tool that can be used to copy data from Bitcoin Core blockchain files to a SQL Server database. 
 
 [[Prerequisites|Prerequisites]]
 
