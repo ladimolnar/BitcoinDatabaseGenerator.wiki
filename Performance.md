@@ -1,1 +1,19 @@
-~ placeholder ~
+This application is built with performance in mind. On a mid to high range system, the transfer of each blockchain file will take only seconds. After the raw data is transferred, the SQL database is optimized for certain usage scenarios that will ensure good performance when data is queried. 
+
+Here are some numbers collected on May 4, 2015 when the blockchain had 265 files. 
+
+System hardware:
+ 
+CPU: Intel i7-4790 @ 3.60 GHz
+RAM Memory: 32 GB DDR 3
+HDD1  containing the blockchain files:  Samsung SSD 850 PRO 512 GB
+HDD2 containing the SQL Server data files: Samsung SSD 850 PRO 512 GB
+
+SQL Server 2012 running on the same machine where the transfer was executed. 
+
+The total time for the first session where 265 blockchain files were transferred was 1 hour, 25 minutes and 45 seconds:
+The total time for a subsequent session where only the last block was processed was 1 minute and 57 seconds.
+
+
+Your results will of course wary based on your hardware and configuration. 
+
