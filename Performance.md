@@ -2,7 +2,7 @@ This application is built with performance in mind. On a mid to high range syste
 
 Here are some numbers collected on May 4, 2015 when the blockchain had 265 files. 
 
-**System characteristics:**
+**System characteristics**
  
     CPU: Intel i7-4790 @ 3.60 GHz
     RAM Memory: 32 GB DDR 3
