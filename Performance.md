@@ -12,9 +12,9 @@ Here are some numbers collected on May 4, 2015 when the blockchain had 265 files
     SQL Server 2012 running on the same machine where the transfer was executed. 
 
 **Transfer times**  
-The total time for the first session where 265 blockchain files were transferred was 1 hour, 25 minutes and 45 seconds:
-The total time for a subsequent session where only the last block was processed was 1 minute and 57 seconds.
 
+The total time for the first session where 265 blockchain files were transferred was 1 hour, 25 minutes and 45 seconds.  
+The total time for a subsequent session where only the last block was processed was 1 minute and 57 seconds.
 
 Your results will of course wary based on your hardware and configuration. 
 
