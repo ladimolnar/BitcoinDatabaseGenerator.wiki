@@ -13,7 +13,7 @@ To achieve a high performance for the transfer,  data is copied using SQL bulk c
 * Database indexes are rebuilt.
 * Stale blocks are detected and deleted from database.
 * Direct links between transaction inputs and their source outputs are calculated and set in the database. This is an important step that can significantly improve the performance of certain SQL queries. For more details see 
-[[Direct links between transaction inputs and outputs|Direct links between transaction inputs and outputs]].
+[[direct links between transaction inputs and outputs|Direct links between transaction inputs and outputs]].
 * The database log files are shrunk.
 
 **A subsequent run**  
