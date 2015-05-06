@@ -3,87 +3,84 @@
 
 Here is a typical output corresponding to the first run:
 
-    BitcoinDatabaseGenerator 1.0 [DEBUG]
+    BitcoinDatabaseGenerator 1.0
     Active threads: 8
 
     Database "BitcoinBlockchain" was created.
     Database indexes were disabled.
 
-        File: blk00000.dat. Copy completed in   9.060 seconds.
-        File: blk00001.dat. Copy completed in   6.632 seconds.
-        ... <lines omitted> ...
-        File: blk00261.dat. Copy completed in   7.100 seconds.
-        File: blk00262.dat. Copy completed in   7.050 seconds.
-        File: blk00263.dat. Copy completed in   7.212 seconds.
-        File: blk00264.dat. Copy completed in  23.375 seconds.
+        File: blk00000.dat. Transferring data completed in   8.843 seconds.
+        File: blk00001.dat. Transferring data completed in   6.482 seconds.
+        <... lines omitted ...>
+        File: blk00263.dat. Transferring data completed in   7.312 seconds.
+        File: blk00264.dat. Transferring data completed in   5.097 seconds.
 
-    Database indexes were rebuilt successfully in 604.394 seconds.
-    One stale block was found and deleted in 141.948 seconds
-    Setting direct links: inputs to source outputs completed in 2797.052 seconds.
-    Shrinking database files completed in 9.996 seconds.
+    Database indexes were rebuilt successfully in 550.866 seconds.
+    One stale block was found and deleted in 110.053 seconds
+    Setting direct links: inputs to source outputs completed in 2631.652 seconds.
+    Shrinking database files completed in 2.892 seconds.
 
     Processing summary:
 
-                 Block files:            265
-                      Blocks:        354,897
-                Transactions:     67,584,255
-          Transaction Inputs:    171,554,459
-         Transaction Outputs:    190,206,809
+                     Block files:            265
+                          Blocks:        355,008
+                    Transactions:     67,680,359
+              Transaction Inputs:    171,808,638
+             Transaction Outputs:    190,482,445
 
-         Pre processing time:      0.953 seconds
-        Blockchain copy time:   1863.500 seconds
-        Post processing time:   3553.393 seconds
-       Total processing time:   5417.846 seconds
+             Pre processing time:      0.495 seconds
+        Blockchain transfer time:   1849.150 seconds
+            Post processing time:   3295.465 seconds
+           Total processing time:   5145.110 seconds
 
-       On average a blockchain file was copied in 7.032 seconds.
+        On average a blockchain file was transferred in 6.978 seconds.
 
     Database information:
 
                  Block Files:            265
-                      Blocks:        354,896
-                Transactions:     67,582,788
-          Transaction Inputs:    171,551,105
-         Transaction Outputs:    190,202,758
+                      Blocks:        355,007
+                Transactions:     67,678,892
+          Transaction Inputs:    171,805,284
+         Transaction Outputs:    190,478,394
 
 
 **A subsequent run**
 
 Here is a typical output corresponding to a subsequent run:
 
-    BitcoinDatabaseGenerator 1.0 [DEBUG]
+    BitcoinDatabaseGenerator 1.0
     Active threads: 8
 
     Database "BitcoinBlockchain" will be updated.
     Deleting from database data about blockchain file: blk00264.dat
-    Database indexes were disabled.
 
-        File: blk00264.dat. Copy completed in  23.333 seconds.
+        File: blk00264.dat. Transferring data completed in   6.614 seconds.
 
-    Database indexes were rebuilt successfully in 410.336 seconds.
-    No stale blocks were found. The search took 25.521 seconds.
-    Setting direct links: inputs to source outputs completed in 60.490 seconds.
-    Shrinking database files completed in 95.723 seconds.
+    No stale blocks were found. The search took 22.261 seconds.
+    Setting direct links: inputs to source outputs completed in 75.051 seconds.
+    Shrinking database files completed in 1.528 seconds.
 
     Processing summary:
 
-                 Block files:              1
-                      Blocks:             98
-                Transactions:         62,458
-          Transaction Inputs:        182,739
-         Transaction Outputs:        236,252
+                     Block files:              1
+                          Blocks:            209
+                    Transactions:        158,562
+              Transaction Inputs:        436,918
+             Transaction Outputs:        511,888
 
-         Pre processing time:      6.378 seconds
-        Blockchain copy time:     23.334 seconds
-        Post processing time:    592.072 seconds
-       Total processing time:    621.784 seconds
+             Pre processing time:     11.613 seconds
+        Blockchain transfer time:      6.614 seconds
+            Post processing time:     98.842 seconds
+           Total processing time:    117.070 seconds
 
-       On average a blockchain file was copied in 23.334 seconds.
+        On average a blockchain file was transferred in 6.614 seconds.
 
     Database information:
 
-                 Block Files:            265
-                      Blocks:        354,896
-                Transactions:     67,582,788
-          Transaction Inputs:    171,551,105
-         Transaction Outputs:    190,202,758
+                     Block Files:            265
+                          Blocks:        355,007
+                    Transactions:     67,678,892
+              Transaction Inputs:    171,805,284
+             Transaction Outputs:    190,478,394
+
 
