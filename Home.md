@@ -4,9 +4,9 @@
 
 [[How it works|How it works]]
 
-[[Typical output|Typical output]]
-
 [[Usage|Usage]]
+
+[[Typical output|Typical output]]
 
 [[Performance|Performance]]
 
