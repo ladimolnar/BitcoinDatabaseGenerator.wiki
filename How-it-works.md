@@ -1,6 +1,6 @@
 BitcoinDatabaseGenerator is a Windows command line tool. Running 
 BitcoinDatabaseGenerator /?
-Will show a help page that has most of the information you need to get you started. 
+Will show a help page that has all the information you need to get started. 
 
 Here are a few more details about what the tool does during processing. There are two important scenarios:
 
