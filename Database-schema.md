@@ -2,38 +2,38 @@
     -- ==========================================================================
     -- Note about all hashes:
     -- The hashes are stored in reverse order from what is the normal result 
-    -- of hashing. This is so to be consistent with sites like blockchain.info 
+    -- of hashing. This is done to be consistent with sites like blockchain.info 
     -- and blockexporer that display hashes in 'big endian' format.
     -- ==========================================================================
 
     -- ==========================================================================
-    -- TABLE: BlockFile
+    -- TABLE: BlockchainFile
     -- Contains information about the blockchain files that were processed.
     -- ==========================================================================
-    CREATE TABLE BlockFile (
-        BlockFileId                     INT PRIMARY KEY                         NOT NULL,
-        [FileName]                      NVARCHAR (300)                          NOT NULL
+    CREATE TABLE BlockchainFile (
+        BlockchainFileId                     INT PRIMARY KEY            NOT NULL,
+        BlockchainFileName                   NVARCHAR (300)             NOT NULL
     );
 
-    ALTER TABLE BlockFile ADD CONSTRAINT BlockFile_FileName UNIQUE([FileName])
+    ALTER TABLE BlockchainFile ADD CONSTRAINT BlockchainFile_BlockchainFileName UNIQUE([BlockchainFileName])
 
 
     -- ==========================================================================
-    -- TABLE: BlockFile
+    -- TABLE: Block
     -- Contains information about the Bitcoin blocks.
     -- ==========================================================================
     CREATE TABLE Block (
-        BlockId                         BIGINT PRIMARY KEY                      NOT NULL,
-        BlockFileId                     INT                                     NOT NULL,
-        BlockVersion                    INT                                     NOT NULL,
+        BlockId                         BIGINT PRIMARY KEY              NOT NULL,
+        BlockchainFileId                INT                             NOT NULL,
+        BlockVersion                    INT                             NOT NULL,
 
         -- Note: hash is in reverse order.
-        BlockHash                       VARBINARY (32)                          NOT NULL,
+        BlockHash                       VARBINARY (32)                  NOT NULL,
     
         -- Note: hash is in reverse order.
-        PreviousBlockHash               VARBINARY (32)                          NOT NULL,
+        PreviousBlockHash               VARBINARY (32)                  NOT NULL,
 
-        BlockTimestamp                  DATETIME                                NOT NULL
+        BlockTimestamp                  DATETIME                        NOT NULL
     );
 
 
@@ -42,14 +42,14 @@
     -- Contains information about the Bitcoin transactions.
     -- ==========================================================================
     CREATE TABLE BitcoinTransaction (
-        BitcoinTransactionId            BIGINT PRIMARY KEY                      NOT NULL,
-        BlockId                         BIGINT                                  NOT NULL,
+        BitcoinTransactionId            BIGINT PRIMARY KEY              NOT NULL,
+        BlockId                         BIGINT                          NOT NULL,
 
         -- Note: hash is in reverse order.
-        TransactionHash                 VARBINARY (32)                          NOT NULL,
+        TransactionHash                 VARBINARY (32)                  NOT NULL,
 
-        TransactionVersion              INT                                     NOT NULL,
-        TransactionLockTime             INT                                     NOT NULL,
+        TransactionVersion              INT                             NOT NULL,
+        TransactionLockTime             INT                             NOT NULL
     );
 
     CREATE INDEX IX_BitcoinTransaction_TransactionHash ON BitcoinTransaction(TransactionHash)
@@ -61,8 +61,8 @@
     -- Contains information about the Bitcoin transaction inputs.
     -- ==========================================================================
     CREATE TABLE TransactionInput (
-        TransactionInputId              BIGINT PRIMARY KEY                      NOT NULL,
-        BitcoinTransactionId            BIGINT                                  NOT NULL,
+        TransactionInputId              BIGINT PRIMARY KEY              NOT NULL,
+        BitcoinTransactionId            BIGINT                          NOT NULL,
     
         -- This is the Id of the source transaction output.
         -- Set to NULL when this input has no corresponding output.
@@ -72,7 +72,7 @@
         -- the original blockchain and that are saved in table TransactionInputSource.
         -- This column is provided as a way to optimize queries where a join is
         -- required between an input and its corresponding output. 
-        SourceTransactionOutputId       BIGINT                                  NULL,
+        SourceTransactionOutputId       BIGINT                          NULL
     );
 
     CREATE INDEX IX_TransactionInput_BitcoinTransactionId ON TransactionInput(BitcoinTransactionId)
@@ -91,48 +91,48 @@
     -- output should use TransactionInput.SourceTransactionOutputId.
     -- ==========================================================================
     CREATE TABLE TransactionInputSource (
-        TransactionInputId              BIGINT PRIMARY KEY                      NOT NULL,
+        TransactionInputId              BIGINT PRIMARY KEY              NOT NULL,
 
         -- The hash of the transaction that contains the output that is the source
         -- of this input.
         -- Note: hash is in reverse order.
-        SourceTransactionHash           VARBINARY (32)                          NOT NULL,
+        SourceTransactionHash           VARBINARY (32)                  NOT NULL,
 
         -- The index of the output that will be consumed by this input.
         -- The index is a zero based index in the list of outputs of the 
         -- transaction that it belongs to.
         -- Set to -1 to indicate that this input refers to no previous output.
-        SourceTransactionOutputIndex    INT                                     NULL,
+        SourceTransactionOutputIndex    INT                             NULL,
     );
 
 
     -- ==========================================================================
-    -- TABLE: TransactionInput
+    -- TABLE: TransactionOutput
     -- Contains information about the Bitcoin transaction outputs.
     -- ==========================================================================
     CREATE TABLE TransactionOutput (
-        TransactionOutputId             BIGINT PRIMARY KEY                      NOT NULL,
-        BitcoinTransactionId            BIGINT                                  NOT NULL,
-        OutputIndex                     INT                                     NOT NULL,
-        OutputValueBtc                  NUMERIC(20,8)                           NOT NULL,
-        OutputScript                    VARBINARY (MAX)                         NOT NULL
+        TransactionOutputId             BIGINT PRIMARY KEY              NOT NULL,
+        BitcoinTransactionId            BIGINT                          NOT NULL,
+        OutputIndex                     INT                             NOT NULL,
+        OutputValueBtc                  NUMERIC(20,8)                   NOT NULL,
+        OutputScript                    VARBINARY (MAX)                 NOT NULL
     );
 
     CREATE INDEX IX_TransactionOutput_BitcoinTransactionId ON TransactionOutput(BitcoinTransactionId)
 
 
+    -- ==========================================================================
+    -- TABLE: BtcDbSettings
+    -- System reserved. Key-value pairs containing system data.
+    -- ==========================================================================
     CREATE TABLE BtcDbSettings (
-        PropertyName                    NVARCHAR (32)                           NOT NULL,
-        PropertyValue                   NVARCHAR (MAX)                          NOT NULL
+        PropertyName                    NVARCHAR (32)                   NOT NULL,
+        PropertyValue                   NVARCHAR (MAX)                  NOT NULL
     )
-
     GO
-
 
     INSERT INTO BtcDbSettings(PropertyName, PropertyValue) VALUES('DB-VERSION', 1)
-
     GO
-
 
     --=============================================================================
     -- VIEW View_TransactionAggregated
@@ -189,7 +189,6 @@
 
     GO
 
-
     --=============================================================================
     -- VIEW View_BlockAggregated
     -- Use this view retrieve aggregated data for a block including the 
@@ -200,7 +199,7 @@
     CREATE VIEW View_BlockAggregated AS 
     SELECT 
         Block.BlockId,
-        Block.BlockFileId,
+        Block.BlockchainFileId,
         Block.BlockVersion,
         Block.BlockHash,
         Block.PreviousBlockHash,
@@ -234,30 +233,30 @@
     -- VIEW View_BlockchainFileCounts
     -- Use this view retrieve data about a blockchain file.
     -- Example: 
-    --      SELECT * FROM View_BlockchainFileCounts WHERE BlockFileId = 100
+    --      SELECT * FROM View_BlockchainFileCounts WHERE BlockchainFileId = 100
     --=============================================================================
     CREATE VIEW View_BlockchainFileCounts AS 
     SELECT 
-        BlockFile.BlockFileId,
-        [FileName],
-        ( SELECT COUNT(1) FROM Block WHERE Block.BlockFileId = BlockFile.BlockFileId ) AS BlockCount,
+        BlockchainFile.BlockchainFileId,
+        BlockchainFileName,
+        ( SELECT COUNT(1) FROM Block WHERE Block.BlockchainFileId = BlockchainFile.BlockchainFileId ) AS BlockCount,
         ( SELECT COUNT(1) 
           FROM BitcoinTransaction 
           INNER JOIN Block ON Block.BlockId = BitcoinTransaction.BlockId
-          WHERE Block.BlockFileId = BlockFile.BlockFileId 
+          WHERE Block.BlockchainFileId = BlockchainFile.BlockchainFileId 
         ) AS TransactionCount,
         ( SELECT COUNT(1) 
           FROM TransactionInput
           INNER JOIN BitcoinTransaction ON BitcoinTransaction.BitcoinTransactionId = TransactionInput.BitcoinTransactionId
           INNER JOIN Block ON Block.BlockId = BitcoinTransaction.BlockId
-          WHERE Block.BlockFileId = BlockFile.BlockFileId 
+          WHERE Block.BlockchainFileId = BlockchainFile.BlockchainFileId 
         ) AS TransactionInputCount,
         ( SELECT COUNT(1) 
           FROM TransactionOutput
           INNER JOIN BitcoinTransaction ON BitcoinTransaction.BitcoinTransactionId = TransactionOutput.BitcoinTransactionId
           INNER JOIN Block ON Block.BlockId = BitcoinTransaction.BlockId
-          WHERE Block.BlockFileId = BlockFile.BlockFileId 
+          WHERE Block.BlockchainFileId = BlockchainFile.BlockchainFileId 
         ) AS TransactionOutputCount
-    FROM BlockFile
-
+    FROM BlockchainFile
     GO
+
