@@ -6,7 +6,7 @@ Here are some numbers collected on May 4, 2015 when the blockchain had 265 files
  
     CPU: Intel i7-4790 @ 3.60 GHz
     RAM Memory: 32 GB DDR 3
-    HDD1  containing the blockchain files:  Samsung SSD 850 PRO 512 GB
+    HDD1 containing the blockchain files:  Samsung SSD 850 PRO 512 GB
     HDD2 containing the SQL Server data files: Samsung SSD 850 PRO 512 GB
 
     SQL Server 2012 running on the same machine where the transfer was executed. 
