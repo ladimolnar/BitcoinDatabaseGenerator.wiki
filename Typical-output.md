@@ -7,6 +7,7 @@ Here is a typical output corresponding to the first run:
     Active threads: 8
 
     Database "BitcoinBlockchain" was created.
+    Database schema was setup.
     Database indexes were disabled.
 
         File: blk00000.dat. Transferring data completed in   8.843 seconds.
