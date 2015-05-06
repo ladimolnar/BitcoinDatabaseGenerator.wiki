@@ -1,4 +1,4 @@
-This application is built with performance in mind. On a mid to high range system, the transfer of each blockchain file will take only seconds. After the raw data is transferred, the SQL database is optimized for certain usage scenarios that will ensure good performance when data is queried. 
+This application is built with performance in mind. On a mid to high range system, the transfer of each blockchain file will take only seconds. After the raw data is transferred, the SQL database is further processed to ensure good query performance. 
 
 Here are some numbers collected on May 4, 2015 when the blockchain had 265 files. 
 
