@@ -4,7 +4,7 @@ To obtain the schema for the database used by this tool type:
 Remember that you can use the redirect syntax to redirect the output to a file:  
     `BitcoinDatabaseGenerator.exe /ShowDbSchema > schema.txt`
 
-or the pipe syntax or to the clipboard:  
+or the pipe syntax to redirect the output to the clipboard:  
     `BitcoinDatabaseGenerator.exe /ShowDbSchema | clip`
 
 The schema of database used by this tool is:
