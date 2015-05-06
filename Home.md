@@ -1,4 +1,4 @@
-BitcoinDatabaseGenerator is a Windows command line tool that can be used to transfer data contained in the Bitcoin Core blockchain files to a SQL Server database.
+**BitcoinDatabaseGenerator** is a high performance data transfer tool that can be used to copy data between Bitcoin Core blockchain files and a SQL Server database. 
 
 [[Prerequisites|Prerequisites]]
 
