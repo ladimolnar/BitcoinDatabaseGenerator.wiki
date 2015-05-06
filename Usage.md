@@ -1,23 +1,20 @@
 
-To see a help page run:
-BitcoinDatabaseGenerator /?
+To see a help page run:  
+`BitcoinDatabaseGenerator /?`
 
-The output will contain a help page that has most of the information you need to get you started:
-
-
-    Usage:  BitcoinDatabaseGenerator
+    Usage:  BitcoinDatabaseGenerator 
             [/?] | [<transfer-options>] |
-            [/TypeDbSchema] | [<auto-validation-options>]
+            [/ShowDbSchema] | [<auto-validation-options>]
 
-    <transfer-options>:
-            /BlockchainPath path
+    <transfer-options>: 
+            /BlockchainPath path 
             [/SqlServerName sql_server_name] /SqlDbName db_name
             [/SqlUserName user_name /SqlPassword pwd]
             [/Threads number_of_threads]
             [/DropDb] [/SkipDbCreate]
 
     <auto-validation-options>:
-            /RunValidation
+            /RunValidation   
             [/SqlServerName sql_server_name] /SqlDbName db_name
             [/SqlUserName user_name /SqlPassword pwd]
 
@@ -32,32 +29,32 @@ The output will contain a help page that has most of the information you need to
                      When the SQl server user name and password are not specified,
                      Windows Authentication is used.
     /Threads         Specifies the number of background threads.
-                     Default value: the number of logical processors on your
+                     Default value: the number of logical processors on your 
                      system.
                      The valid range is [1-100].
-    /DropDb          When specified the database will be dropped and recreated
+    /DropDb          When specified the database will be dropped and recreated 
                      before the blockchain transfer is executed.
-    /SkipDbCreate    When specified the database will not be created
+    /SkipDbCreate    When specified the database will not be created 
                      automatically. Useful if the database is hosted in a way
                      that gives you permissions to the database but not to the
                      SQL Server itself. In a case like that you will need to
                      create the database manually. You may want to consider using
-                     /TypeDbSchema to obtain the database schema.
+                     /ShowDbSchema to obtain the database schema.
                      /SkipDbCreate and /DropDb cannot be specified together.
-    /TypeDbSchema    When specified the database schema will be displayed.
-                     You may want to use the command line redirect syntax in
+    /ShowDbSchema    When specified the database schema will be displayed. 
+                     You may want to use the command line redirect syntax in 
                      order to redirect the output to a file:
-                     BitcoinDatabaseGenerator /TypeDbSchema > schema.txt
+                     BitcoinDatabaseGenerator /ShowDbSchema > schema.txt
                      or the pipe syntax to copy the output to the clipboard:
-                     BitcoinDatabaseGenerator /TypeDbSchema | clip
+                     BitcoinDatabaseGenerator /ShowDbSchema | clip
     /RunValidation   Runs the application in auto-validation mode.
                      Reserved for development.
-                     If you are a developer and make changes to the sources,
+                     If you are a developer and make changes to the sources, 
                      in addition to the available test automation, you can run
-                     the application in auto-validation mode.
-                     The application will run certain queries over an existing
-                     database, save the results to temporary data files and
-                     compare their content against built-in baselines.
-                     This test is based on the fact that data once in the
+                     the application in auto-validation mode. 
+                     The application will run certain queries over an existing 
+                     database, save the results to temporary data files and 
+                     compare their content against built-in baselines. 
+                     This test is based on the fact that data once in the 
                      blockchain should never change. The built-in baseline data
                      may be updated in future versions as the blockchain grows.
