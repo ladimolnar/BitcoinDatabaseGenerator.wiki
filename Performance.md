@@ -19,5 +19,4 @@ The total time for a subsequent session where only the last block was transferre
 
 On the [[typical output|Typical output]] page you can see more details about the timing of a typical session.
 
-Your results will of course wary based on your hardware and configuration. 
-
+Your results will of course vary based on your hardware and configuration. 
