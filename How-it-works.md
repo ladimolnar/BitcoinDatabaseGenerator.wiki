@@ -26,3 +26,4 @@ In this case an incremental process takes place. The following steps are perform
 * Direct links between transaction inputs and their source outputs are calculated and set in the database. 
 * The database log files are shrunk.
 
+Here is the [[typical output|Typical output]] produced by running the tool in these two scenarios. 
