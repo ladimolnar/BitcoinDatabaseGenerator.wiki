@@ -1,4 +1,4 @@
-To obtain the schema for the database used by this tool type:  
+To obtain the schema for the database used by this tool run:  
     `BitcoinDatabaseGenerator.exe /ShowDbSchema`
 
 Remember that you can use the redirect syntax to redirect the output to a file:  
