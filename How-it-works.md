@@ -14,7 +14,7 @@ To achieve a high performance for the transfer,  data is copied using SQL bulk c
 * Stale blocks are detected and deleted from database.
 * Direct links between transaction inputs and their source outputs are calculated and set in the database. This is an important step that can significantly improve the performance of certain SQL queries. For more details see 
 [[direct links between transaction inputs and outputs|Direct links between transaction inputs and outputs]].
-* The database log files are shrunk.
+* The database files are shrunk.
 
 **A subsequent run**  
 
@@ -24,6 +24,6 @@ In this case an incremental process takes place. The following steps are perform
 * Data is transferred  transfer from all the new blockchain files starting with the one that was determined at the previous step. 
 * Stale blocks are detected and deleted from database.
 * Direct links between transaction inputs and their source outputs are calculated and set in the database. 
-* The database log files are shrunk.
+* The database files are shrunk.
 
 Here is the [[typical output|Typical output]] produced by running the tool in these two scenarios. 
