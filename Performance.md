@@ -14,8 +14,8 @@ Here are some numbers collected on May 4, 2015 when the blockchain had 265 files
 
 **Transfer times**  
 
-The total time for the first session where 265 blockchain files were transferred and processed was 1 hour, 25 minutes and 45 seconds.  
-The total time for a subsequent session where only the last block was transferred and processed was 1 minute and 57 seconds.
+In the first session 265 blockchain files where transferred and processed. The total time for the first session was 1 hour, 25 minutes and 45 seconds.  
+In a subsequent session only the last block was re-transferred and processed. The total time for that session was 1 minute and 57 seconds.
 
 On the [[typical output|Typical output]] page you can see more details about the timing of a typical session.
 
