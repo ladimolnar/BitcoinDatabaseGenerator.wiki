@@ -59,6 +59,6 @@ To see a help page run:
                      may be updated in future versions as the blockchain grows.
 
     The tool will also work when you do not have access to the SQL Server at a
-    level needed to create a new database. If you can get access to a new empty
+    level needed to create a new database. If you have write access to a new empty
     database, the tool will be able to setup the schema and execute the data
-    transfer.
+    transfer using that database.
