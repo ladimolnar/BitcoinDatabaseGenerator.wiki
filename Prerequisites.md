@@ -7,4 +7,4 @@ By default, the blockchain data files are stored by Bitcoin Core at:
 On Windows 7 and later that is:  
     `C:\Users\user_name\AppData\Roaming\Bitcoin\blocks`
 
-You must also have access to a SQL Server that can be installed remotely or on the same machine as the Bitcoin Core blockchain data files. 
+You must also have access to a SQL Server that is installed remotely or on the same machine as the Bitcoin Core blockchain data files. 
