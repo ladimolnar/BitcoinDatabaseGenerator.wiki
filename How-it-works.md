@@ -21,7 +21,7 @@ To achieve a high performance for the transfer,  data is copied using SQL bulk c
 In this case an incremental process takes place. The following steps are performed:
 
 * The tool will detect the last blockchain file that was transferred in the previous session. It will delete from the database all rows that originated from that blockchain file.
-* Data is transferred  transfer from all the new blockchain files starting with the one that was determined at the previous step. 
+* Data is transferred from all the new blockchain files starting with the one that was determined at the previous step. 
 * Stale blocks are detected and deleted from database.
 * Direct links between transaction inputs and their source outputs are calculated and set in the database. 
 * The database files are shrunk.
